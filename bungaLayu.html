@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunga Layu - TunasStock</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fcfcfc;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 15px 40px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 26px; font-weight: 700; color: black; }
+        .logo span { color: #ff9bb0; }
+
+        nav { display: flex; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            transition: color .3s;
+        }
+        nav a:hover { color: #e75480; }
+
+        .header-right { display: flex; align-items: center; gap: 20px; }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f8dbe3;
+            border-radius: 25px;
+            padding: 6px 12px;
+        }
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+        }
+        .search-box img { width: 18px; }
+
+        .icons img {
+            width: 28px;
+            cursor: pointer;
+            transition: .3s;
+            margin-left: 10px;
+        }
+
+        /* CONTENT CONTAINER - Diperkecil agar tidak terlalu lebar */
+        .container { 
+            width: 95%; 
+            max-width: 900px; 
+            margin: 30px auto; 
+        }
+
+        h2 { 
+            font-size: 22px; 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+        h2::before { 
+            content: ''; 
+            width: 5px; 
+            height: 25px; 
+            background: #ff6f7c; 
+            border-radius: 10px; 
+            display: inline-block; 
+        }
+
+        .empty-state { text-align: center; padding: 50px; color: #999; }
+
+        /* CARD - Ukuran lebih kompak */
+        .card {
+            display: flex; 
+            gap: 20px; 
+            padding: 15px 20px; 
+            border-radius: 15px;
+            background: #fff; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            margin-bottom: 20px; 
+            animation: slideUp 0.5s ease;
+            border: 1px solid #f0f0f0;
+            align-items: center;
+        }
+
+        /* IMAGE - Ukuran diperkecil dari 220px ke 140px */
+        .card img { 
+            width: 140px; 
+            height: 140px; 
+            object-fit: cover; 
+            border-radius: 12px; 
+        }
+
+        .card-content { 
+            flex: 1; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start;
+        }
+
+        .info-left h3 { 
+            font-size: 18px; 
+            margin-bottom: 3px; 
+            color: #333;
+        }
+
+        .tag-layu {
+            background: #ffe5e5; 
+            color: #ff4d4d; 
+            padding: 3px 10px;
+            border-radius: 6px; 
+            font-size: 11px; 
+            font-weight: 600;
+        }
+
+        .note-title { margin-top: 10px; font-size: 12px; font-weight: 600; color: #888; }
+        
+        .note-box {
+            background: #fff8f8; 
+            border-left: 3px solid #ff6f7c;
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            margin-top: 4px;
+            font-size: 12px; 
+            color: #666; 
+            font-style: italic;
+            max-width: 280px;
+        }
+
+        /* RIGHT INFO */
+        .info-right { text-align: right; }
+        .detail-item { font-size: 13px; margin-bottom: 3px; color: #666; }
+        .detail-item b { color: #333; }
+        
+        .btn-status {
+            background: #ff8c94; 
+            color: white; 
+            border: none;
+            padding: 6px 15px; 
+            border-radius: 8px; 
+            font-weight: 600;
+            font-size: 11px; 
+            margin-top: 12px;
+            cursor: default;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Tunas<span>Stock.</span></div>
+    <nav>
+        <a href="berandaOperator.html">Beranda</a>
+        <a href="bungaMasuk.html">Bunga Masuk</a>
+        <a href="bungaKeluar.html">Bunga Keluar</a>
+        <a href="bungaLayu.html" style="color:#e75480;">Bunga Layu</a>
+        <a href="statusKesegaran.html">Status Kesegaran</a>
+        <a href="laporanOprator.html">Laporan</a>
+    </nav>
+
+    <div class="header-right">
+        <div class="search-box">
+            <input type="text" placeholder="Cari data bunga...">
+            <button style="background:none; border:none; cursor:pointer;"><img src="assets/search.png" alt=""></button>
+        </div>
+        <div class="icons">
+            <img src="assets/notification.png" alt="">
+            <img src="assets/person.png" alt="">
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Daftar Bunga Layu (Kadaluwarsa)</h2>
+    <div id="layuList"></div>
+</div>
+
+<script>
+    /* ================= LOGIKA SISTEM ================= */
+
+    let bungaMasuk = JSON.parse(localStorage.getItem("transaksi")) || [];
+    let bungaLayu = JSON.parse(localStorage.getItem("layu")) || [];
+
+    function hitungUmurHari(tanggalInput) {
+        const tglMasuk = new Date(tanggalInput);
+        const tglSekarang = new Date();
+        const selisihMs = tglSekarang - tglMasuk;
+        return Math.floor(selisihMs / (1000 * 60 * 60 * 24));
+    }
+
+    function checkAutomaticWithered() {
+        let masihSegar = [];
+        let baruLayu = false;
+
+        bungaMasuk.forEach(item => {
+            const selisih = hitungUmurHari(item.tanggal);
+            if (selisih >= 14) {
+                const isDuplicate = bungaLayu.some(l => l.nama === item.nama && l.tanggal === item.tanggal);
+                if (!isDuplicate) {
+                    bungaLayu.push({
+                        ...item,
+                        keterangan: `Sistem: Dipindahkan otomatis (Simpan ${selisih} hari).`,
+                        tglPindah: new Date().toLocaleDateString("id-ID")
+                    });
+                    baruLayu = true;
+                }
+            } else {
+                masihSegar.push(item);
+            }
+        });
+
+        if (baruLayu || masihSegar.length !== bungaMasuk.length) {
+            localStorage.setItem("transaksi", JSON.stringify(masihSegar));
+            localStorage.setItem("layu", JSON.stringify(bungaLayu));
+            bungaMasuk = masihSegar;
+        }
+    }
+
+    function renderLayu() {
+        const container = document.getElementById("layuList");
+        container.innerHTML = "";
+
+        if (bungaLayu.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <img src="assets/empty.png" style="width:100px; opacity:0.3; margin-bottom:15px;">
+                    <p>Belum ada bunga yang melewati batas 14 hari.</p>
+                </div>`;
+            return;
+        }
+
+        bungaLayu.slice().reverse().forEach(item => {
+            container.innerHTML += `
+                <div class="card">
+                    <img src="${item.gambar}" onerror="this.src='assets/placeholder.png'">
+                    <div class="card-content">
+                        <div class="info-left">
+                            <h3>Bunga ${item.nama}</h3>
+                            <span class="tag-layu">Kondisi: Tidak Layak</span>
+                            <p class="note-title">Catatan Pembuangan</p>
+                            <div class="note-box">${item.keterangan || 'Umur simpan telah habis.'}</div>
+                        </div>
+                        <div class="info-right">
+                            <p class="detail-item">Jumlah: <b>${item.jumlah} batang</b></p>
+                            <p class="detail-item">Masuk: <b>${item.tanggal}</b></p>
+                            <p class="detail-item">Sebab: <b>Expired (> 14 Hari)</b></p>
+                            <button class="btn-status">LAYU / AFKIR</button>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        checkAutomaticWithered();
+        renderLayu();
+    });
+</script>
+</body>
+</html>

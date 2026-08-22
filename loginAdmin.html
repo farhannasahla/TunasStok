@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TunasStock - Login Operator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+body {
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+  padding: 0 5%;
+
+  /* 🪻 Dua gambar sekaligus */
+  background-image: 
+    url('assets/cherry-blossom.png'), /* bunga kiri */
+    url('assets/sakura.png'); /* bunga kanan */
+
+  background-repeat: no-repeat, no-repeat;         /* jangan diulang */
+  background-position: left center, right top;     /* bunga kiri di tengah kiri, bunga kanan di atas kanan */
+  background-size: 380px, 200px;                   /* atur ukuran masing-masing gambar */
+}
+body::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 200px;
+  height: 200px;
+  background-image: url('assets/sakura.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.8;
+  z-index: 0; /* bunga di belakang */
+}
+
+
+    .logo-section {
+  width: 50%;
+  padding-left: 150px; /* geser ke kanan */
+}
+
+
+    .logo-section h1 {
+      font-size: 42px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .logo-section span {
+      color: #e94c88;
+    }
+
+    .logo-section p {
+      font-size: 16px;
+      color: black;
+      margin-top: 8px;
+    }
+
+.login-box {
+      width: 340px;
+      background: linear-gradient(160deg, #F45885, #8E334D);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      color: #fff;
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: medium;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .remember-forgot a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .remember-forgot a:hover {
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      width: 100%;
+      background-color: #FFBCFD;
+      color: black;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background-color: #ffe3f1;
+    }
+
+    .social-login {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    .social-login {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-login img {
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .logo-section {
+        display: none;
+      }
+    }
+    .social-icons img:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-section">
+    <h1>Tunas<span>Stock.</span></h1>
+    <p>"Kelola Stok Bunga dengan Tumbuh Pasti."</p>
+  </div>
+
+  <div class="login-box">
+    <h2>Login sebagai Admin</h2>
+    <form>
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Masukkan username" required />
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Masukkan password" required />
+      </div>
+      <div class="remember-forgot">
+        <label><input type="checkbox" /> Remember me</label>
+        <a href="#">Lupa Password?</a>
+      </div>
+      <button class="login-btn" id="loginBtn">Login</button>
+    </form>
+
+   <p style="text-align:center; margin-top:15px;">atau login dengan</p>
+    <div class="social-login">
+      <a href="https://accounts.google.com" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google">
+      </a>
+      <a href="https://mail.google.com" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Gmail">
+      </a>
+    </div>
+    </div>
+  </div>
+  <script>
+  document.getElementById("loginBtn").addEventListener("click", function(event) {
+  event.preventDefault();
+
+  let username = document.getElementById("username").value;
+  let password = document.getElementById("password").value;
+
+  if (username === "admin" && password === "123") {
+    // Simpan status login
+    localStorage.setItem("isLoggedIn", "true");
+
+    alert("Login berhasil!");
+    window.location.href = "berandaAdmin.html"; 
+  } else {
+    alert("Username atau password salah!");
+  }
+});
+document.getElementById("logoutBtn").addEventListener("click", function() {
+    localStorage.removeItem("isLoggedIn"); // hapus status login
+    alert("Logout berhasil!");
+    window.location.href = "loginAdmin.html";
+  });
+</script>
+
+
+</body>
+</html>

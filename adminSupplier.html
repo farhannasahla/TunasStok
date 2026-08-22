@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TunasStock - Supplier</title>
+
+    <link href="https://unicons.iconscout.com/release/v4.0.0/css/line.css" rel="stylesheet">
+
+    <style>
+        /* ================= GLOBAL ================= */
+        body { margin: 0; font-family: "Poppins", sans-serif; background: #f6f6f6; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo { font-size: 26px; font-weight: 700; color: black; }
+    .logo span { color: #ff9bb0; }
+
+    nav { display: flex; gap: 25px; }
+    nav a { text-decoration: none; color: #444; font-weight: 500; transition: color 0.3s; }
+    nav a:hover { color: #e75480; }
+
+    .header-right { display: flex; align-items: center; gap: 20px; }
+    .search-box {
+      display: flex; align-items: center;
+      background: #f8dbe3; border-radius: 25px; padding: 6px 12px;
+    }
+    .search-box input { border: none; background: transparent; outline: none; font-size: 14px; }
+    .icons { display: flex; align-items: center; gap: 15px; position: relative; }
+    .icons img { width: 28px; height: 28px; cursor: pointer; transition: 0.3s; }
+
+        .container { padding: 25px 40px; }
+
+        /* ================= CARD SUPPLIER ================= */
+        .card-supplier {
+            background: linear-gradient(135deg,#c77f27, #ff8c00, #d59132); 
+            padding: 25px; border-radius: 18px; margin-bottom: 25px; position: relative;
+        }
+
+        .card-supplier h3 { font-size: 22px; color: #fff; margin: 0 0 20px; }
+
+        .btn-tambah {
+            float: right; background: #21c45a; padding: 8px 18px; border-radius: 12px;
+            border: none; cursor: pointer; color: #fff; font-size: 14px; font-weight: 600;
+        }
+
+        .supplier-item {
+            background: #ffffff; margin-bottom: 12px; border-radius: 14px;
+            padding: 12px 15px; display: flex; align-items: center;
+            justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .supplier-info { display: flex; align-items: center; gap: 12px; }
+        .supplier-info img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; background: #eee; }
+
+        .supplier-text h4 { margin: 0; font-size: 15px; font-weight: 600; }
+        .supplier-text p { margin: 2px 0 0; font-size: 12px; color: #777; }
+
+        .action-group { display: flex; align-items: center; gap: 15px; }
+        .btn-delete {
+            background: #ff4f4f; color: white; border: none; width: 35px; height: 35px;
+            border-radius: 10px; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 18px; transition: 0.3s;
+        }
+        .btn-delete:hover { background: #d43f3f; transform: scale(1.1); }
+
+        .status { font-size: 12px; display: flex; align-items: center; gap: 5px; color: #22dd55; font-weight: 600; }
+        .status .dot { width: 8px; height: 8px; background: #22dd55; border-radius: 50%; }
+
+        /* ================= CARD MITRA & RATING ================= */
+        .card-mitra {
+            background: linear-gradient(45deg, #138231,#1fbe4a, #41a94d);
+            color: white; padding: 25px; border-radius: 18px; margin-bottom: 25px; position: relative;
+        }
+        .mitra-total { font-size: 60px; font-weight: 800; margin: 10px 0; }
+        .mitra-box { display: flex; gap: 15px; margin-top: 15px; }
+        .box { flex: 1; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 14px; text-align: center; }
+        
+        /* ================= POPUP CSS ================= */
+        .popup {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .popup-content {
+            background: #fff; padding: 30px; border-radius: 20px; width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .popup-content h2 { margin-top: 0; text-align: center; font-size: 20px; }
+        .popup-content label { font-size: 12px; font-weight: 600; color: #666; display: block; margin-top: 10px; }
+        .popup-content input {
+            width: 100%; padding: 10px; margin: 5px 0 10px; border-radius: 8px;
+            border: 1px solid #ddd; box-sizing: border-box;
+        }
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-save { background: #21c45a; color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; flex: 1; font-weight: 600; }
+        .btn-close { background: #ff4f4f; color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; flex: 1; font-weight: 600; }
+    </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Tunas<span>Stock.</span></div>
+  <nav>
+    <a href="berandaAdmin.html">Monitoring</a>
+    <a href="adminOperator.html">Operator</a>
+    <a href="adminSupplier.html">Supplier</a>
+    <a href="adminLaporan.html">Laporan</a>
+  </nav>
+  <div class="header-right">
+    <div class="search-box">
+      <input type="text" placeholder="Cari data bunga...">
+    </div>
+    <div class="icons">
+      <img src="assets/notification.png" alt="Notif">
+      <div class="user-menu">
+        <img src="assets/person.png" alt="User" class="user" id="userBtn">
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+    <div class="card-supplier">
+        <button class="btn-tambah" onclick="openPopup()">+ Tambah Supplier</button>
+        <h3>Daftar Supplier</h3>
+        <div id="listSupplier"></div>
+    </div>
+
+    <div class="card-mitra">
+        <div class="mitra-header">Total Mitra Terpercaya</div>
+        <div class="mitra-total" id="totalMitra">0</div>
+        <div class="mitra-box">
+            <div class="box"><h3 id="countAktif">0</h3><p>Aktif</p></div>
+            <div class="box"><h3>167</h3><p>Pesanan</p></div>
+            <div class="box"><h3>5.0</h3><p>Rating</p></div>
+        </div>
+    </div>
+</div>
+
+<div id="popupSupplier" class="popup">
+    <div class="popup-content">
+        <h2>Tambah Supplier</h2>
+        
+        <label>Nama Lengkap</label>
+        <input type="text" id="namaSupplier" placeholder="Contoh: Ahmad">
+        
+        <label>Email</label>
+        <input type="email" id="emailSupplier" placeholder="ahmad@mail.com">
+        
+        <label>Instansi</label>
+        <input type="text" id="instansiSupplier" placeholder="PT. Bunga Segar">
+        
+        <label>Nomor Telepon</label>
+        <input type="text" id="telpSupplier" placeholder="08123xxx">
+        
+        <label>Foto Profil</label>
+        <input type="file" id="fotoSupplier" accept="image/*">
+        
+        <div class="btn-group">
+            <button class="btn-save" onclick="saveSupplier()">Simpan</button>
+            <button class="btn-close" onclick="closePopup()">Batal</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let suppliers = JSON.parse(localStorage.getItem("suppliers")) || [];
+
+    // Fungsi Render Tampilan
+    function renderSupplier() {
+        const list = document.getElementById("listSupplier");
+        const totalDisplay = document.getElementById("totalMitra");
+        const aktifDisplay = document.getElementById("countAktif");
+        
+        list.innerHTML = ""; 
+
+        // Update Angka Jumlah Supplier
+        totalDisplay.textContent = suppliers.length;
+        aktifDisplay.textContent = suppliers.length;
+
+        if (suppliers.length === 0) {
+            list.innerHTML = "<p style='color:white; text-align:center;'>Belum ada data supplier.</p>";
+            return;
+        }
+
+        suppliers.forEach((s, i) => {
+            const item = document.createElement("div");
+            item.className = "supplier-item";
+            item.innerHTML = `
+                <div class="supplier-info">
+                    <img src="${s.foto || 'https://via.placeholder.com/50'}">
+                    <div class="supplier-text">
+                        <h4>${s.nama} (${s.instansi})</h4>
+                        <p>${s.email} | ${s.telp}</p>
+                    </div>
+                </div>
+                <div class="action-group">
+                    <div class="status">Aktif <div class="dot"></div></div>
+                    <button class="btn-delete" onclick="deleteSupplier(${i})">
+                        <i class="uil uil-trash-alt"></i>
+                    </button>
+                </div>
+            `;
+            list.appendChild(item);
+        });
+    }
+
+    // Fungsi Simpan dengan Foto
+    function saveSupplier() {
+        const nama = document.getElementById("namaSupplier").value.trim();
+        const email = document.getElementById("emailSupplier").value.trim();
+        const instansi = document.getElementById("instansiSupplier").value.trim();
+        const telp = document.getElementById("telpSupplier").value.trim();
+        const fotoFile = document.getElementById("fotoSupplier").files[0];
+
+        if (!nama || !email || !instansi || !telp) {
+            alert("Harap isi semua kolom!");
+            return;
+        }
+
+        // Jika ada foto, proses ke Base64
+        if (fotoFile) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const newEntry = {
+                    nama, email, instansi, telp,
+                    foto: e.target.result // Hasil upload gambar
+                };
+                processSave(newEntry);
+            }
+            reader.readAsDataURL(fotoFile);
+        } else {
+            // Jika tidak upload foto
+            const newEntry = { nama, email, instansi, telp, foto: "" };
+            processSave(newEntry);
+        }
+    }
+
+    function processSave(data) {
+        suppliers.push(data);
+        localStorage.setItem("suppliers", JSON.stringify(suppliers));
+        renderSupplier();
+        closePopup();
+        clearForm();
+    }
+
+    // Fungsi Hapus Akun
+    function deleteSupplier(index) {
+        if (confirm("Hapus akun supplier ini?")) {
+            suppliers.splice(index, 1);
+            localStorage.setItem("suppliers", JSON.stringify(suppliers));
+            renderSupplier();
+        }
+    }
+
+    // Kontrol UI
+    function openPopup() { document.getElementById("popupSupplier").style.display = "flex"; }
+    function closePopup() { document.getElementById("popupSupplier").style.display = "none"; }
+    
+    function clearForm() {
+        document.getElementById("namaSupplier").value = "";
+        document.getElementById("emailSupplier").value = "";
+        document.getElementById("instansiSupplier").value = "";
+        document.getElementById("telpSupplier").value = "";
+        document.getElementById("fotoSupplier").value = "";
+    }
+
+    document.addEventListener("DOMContentLoaded", renderSupplier);
+</script>
+
+</body>
+</html>

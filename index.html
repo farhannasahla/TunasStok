@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilih Login - TunasStock</title>
+  <style>
+    body {
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+  padding: 0 5%;
+
+  /* 🪻 Dua gambar sekaligus */
+  background-image: 
+    url('assets/cherry-blossom.png'), /* bunga kiri */
+    url('assets/sakura.png'); /* bunga kanan */
+
+  background-repeat: no-repeat, no-repeat;         /* jangan diulang */
+  background-position: left center, right top;     /* bunga kiri di tengah kiri, bunga kanan di atas kanan */
+  background-size: 380px, 200px;                   /* atur ukuran masing-masing gambar */
+}
+body::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 200px;
+  height: 200px;
+  background-image: url('assets/sakura.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.8;
+  z-index: 0; /* bunga di belakang */
+}
+   .logo-section {
+  width: 50%;
+  padding-left: 150px; /* geser ke kanan */
+}
+
+
+    .logo-section h1 {
+      font-size: 42px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .logo-section span {
+      color: #e94c88;
+    }
+
+    .logo-section p {
+      font-size: 16px;
+      color: black;
+      margin-top: 5px;
+    }
+
+    /* kotak login role */
+   .role-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+  margin-left: -600px; /* geser ke kiri */
+}
+
+    .role-box h2 {
+      margin-bottom: 5px;
+      color: #000;
+      margin-left: -600px;
+      gap: 15px;
+      font-size: 16px;
+    }
+
+    .role-box a {
+      text-decoration: none;
+      background:  #e75480;
+      color: #fff;
+      padding: 7px 70px;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+      margin-left: -600px;
+    }
+
+    .role-box a:hover {
+      background: #e75480;
+      transform: scale(1.05);
+    }
+
+    .role-box p {
+      margin: 0;
+      color: #000;
+      font-weight: 500;
+      margin-left: -600px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- kiri: logo -->
+  <div class="logo-section">
+    <h1 style="font-family:sans-serif; color:#000;">
+      <span style="color:black;">Tunas</span><span style="color:#e75480;">Stock.</span>
+    </h1>
+    <p>"Kelola Stok Bunga dengan Tumbuh Pasti."</p>
+  </div>
+
+  <!-- kanan: pilihan role -->
+  <div class="role-box">
+    <h2>Login Sebagai</h2>
+    <a href="loginAdmin.html">Admin</a>
+    <p>Atau</p>
+    <a href="loginOperator.html">Operator</a>
+  </div>
+
+</body>
+</html>

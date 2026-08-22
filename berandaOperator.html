@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda Operator - TunasStock</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* 🌸 Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: black;
+    }
+
+    .logo span {
+      color: #ff9bb0;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #e75480;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f8dbe3;
+      border-radius: 25px;
+      padding: 6px 12px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      padding: 5px;
+    }
+
+    .search-box button {
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .search-box img {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+    }
+
+    .icons img {
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .icons img:hover {
+      transform: scale(1.1);
+    }
+
+    /* --- USER DROPDOWN --- */
+    .user-menu {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 45px;
+      right: 0;
+      background: #fff;
+      width: 160px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: none;
+      text-align: center;
+      z-index: 999;
+    }
+
+    .dropdown p {
+      margin: 0 0 10px 0;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      background: linear-gradient(135deg,#ff4b7a,#ff7eb3);
+      width: 100%;
+      border: none;
+      padding: 10px 0;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg,#e63b64,#ff94c2);
+    }
+
+    .dropdown.show {
+      display: block;
+    }
+
+    /* 🌺 Hero Slider */
+    .hero {
+      background: linear-gradient(135deg, #e5c1c1, #d49a9a, #f1b5b5);
+      padding: 50px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 100px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 50%;
+    }
+
+    .hero-content h2 {
+      font-size: 37px;
+      margin-bottom: 10px;
+      color: black;
+    }
+
+    .hero-content p {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .hero-content button {
+      background: #e75480;
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hero-content button:hover {
+      background: #d0406e;
+    }
+
+    .hero img {
+      display: block;
+      object-fit: cover;
+      width: 350px;
+      border-radius: 20px;
+    }
+
+    .hero .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .hero .arrow.left { left: 20px; }
+    .hero .arrow.right { right: 20px; }
+
+    /* 🌷 Terlaris */
+    .best-seller {
+      padding: 50px 80px;
+    }
+
+    .best-seller h2 {
+      margin-bottom: 20px;
+    }
+
+    .flower-cards {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 250px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    /* 🌼 Statistik */
+    .stats {
+      background: linear-gradient(135deg, #edb8b8, #e7c3c3, #f1b5b5);
+      display: flex;
+      justify-content: space-around;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .stats div {
+      flex: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .stats div:hover {
+      transform: translateY(-8px);
+    }
+
+    .stats img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .stats h3 {
+      color: #d0406e;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .stats p {
+      color: #444;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    /* 🌻 Table */
+    .table-section {
+      padding: 50px 80px;
+    }
+
+    .table-section h2 { margin-bottom: 5px; }
+    .table-section p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+    }
+
+    th {
+      background-color: #fbd5df;
+      color: #333;
+      font-weight: 600;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      width: 120px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px;
+      animation: metallicShine 3s linear infinite;
+      background-size: 200% 200%;
+    }
+
+    .status-ready {
+      background-image: linear-gradient(135deg, #4CAF50, #a8e6a3, #2e7d32);
+    }
+
+    .status-low {
+      background-image: linear-gradient(135deg, #ffcc00, #fff2b2, #d4a017);
+    }
+
+    .status-empty {
+      background-image: linear-gradient(135deg, #ff5c5c, #ffb3b3, #a80000);
+    }
+
+    @keyframes metallicShine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    footer {
+      background-color: #fbd5df;
+      text-align: center;
+      padding: 20px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Tunas<span>Stock.</span></div>
+  <nav>
+    <a href="berandaOperator.html">Beranda</a>
+    <a href="bungaMasuk.html">Bunga Masuk</a>
+    <a href="bungaKeluar.html">Bunga Keluar</a>
+    <a href="bungaLayu.html">Bunga Layu</a>
+    <a href="statusKesegaran.html">Status Kesegaran</a>
+    <a href="laporanOprator.html">Laporan</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-box">
+      <input type="text" placeholder="Cari data bunga...">
+      <button><img src="assets/search.png" alt="Cari"></button>
+    </div>
+
+    <div class="icons">
+      <img src="assets/notification.png" alt="Notifikasi" class="notif">
+      <div class="user-menu">
+        <img src="assets/person.png" alt="User" class="user" id="userIcon">
+        <div class="dropdown">
+          <p>Admin</p>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <button class="arrow left">&#10094;</button>
+  <div class="hero-content">
+    <h2>Special Smells<br>Special Bouquets</h2>
+    <p>Discover our top-rated flowers!</p>
+    <button>Beli Sekarang</button>
+  </div>
+  <img id="hero-img" src="assets/bungautama.png" alt="Bouquet">
+  <button class="arrow right">&#10095;</button>
+</section>
+
+<section class="best-seller">
+  <h2>Terlaris Saat Ini</h2>
+  <div class="flower-cards">
+    <div class="card"><img src="assets/bungabest.jpg"></div>
+    <div class="card"><img src="assets/bungabest2.webp"></div>
+    <div class="card"><img src="assets/bungabest3.webp"></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div>
+    <img src="assets/buketelemen.png" alt="Total Bunga Masuk">
+    <h3 id="statTotalMasuk">0+</h3>
+    <p>Total Bunga Masuk</p>
+  </div>
+  <div>
+    <img src="assets/money-bag.png" alt="Total Penjualan">
+    <h3 id="statTotalPenjualan">Rp 0</h3>
+    <p>Total Penjualan</p>
+  </div>
+  <div>
+    <img src="assets/warning.png" alt="Stok Menipis">
+    <h3 id="statStokMenipis">0 Jenis</h3>
+    <p>Stok Menipis</p>
+  </div>
+</section>
+
+<section class="table-section">
+  <h2>Stok Bunga Saat Ini</h2>
+  <p>Daftar Semua Bunga Segar yang Terdaftar di toko</p>
+  <table id="tabelStokBunga">
+    <thead>
+      <tr>
+        <th>Nama Bunga</th>
+        <th>Stok</th>
+        <th>Harga Satuan</th>
+        <th>Total Harga</th>
+        <th>Kesegaran</th>
+        <th>Status Stok</th>
+      </tr>
+    </thead>
+    <tbody id="bodyTabelStok">
+      </tbody>
+  </table>
+</section>
+
+<footer>
+  &copy; 2025 TunasStock - Semua Hak Dilindungi
+</footer>
+
+<script>
+  /* ================= AMBIL DATA ================= */
+  const bungaMasuk = JSON.parse(localStorage.getItem("transaksi")) || [];
+  const bungaKeluar = JSON.parse(localStorage.getItem("keluar")) || [];
+  const bungaLayu = JSON.parse(localStorage.getItem("layu")) || [];
+
+  /* ================= KESEGARAN ================= */
+  function hitungKesegaran(tanggalISO) {
+    if (!tanggalISO) return 0;
+    const tanggalMasuk = new Date(tanggalISO + "T00:00:00");
+    const hari = Math.floor((new Date() - tanggalMasuk) / 86400000);
+    const minggu = Math.floor(hari / 7);
+    return Math.max(0, 100 - (minggu * 25));
+  }
+
+  /* ================= HITUNG DATA STOK UNTUK TABEL & STATS ================= */
+  function rekapDataBunga() {
+    let rekap = {};
+
+    // Proses Bunga Masuk
+    bungaMasuk.forEach(b => {
+      if (!rekap[b.nama]) {
+        rekap[b.nama] = {
+          nama: b.nama,
+          harga: Number(b.harga),
+          masuk: 0,
+          keluar: 0,
+          layu: 0,
+          tanggalMasukTerakhir: b.tanggal
+        };
+      }
+      rekap[b.nama].masuk += Number(b.jumlah);
+      // Update tanggal terbaru untuk hitung kesegaran
+      if (new Date(b.tanggal) > new Date(rekap[b.nama].tanggalMasukTerakhir)) {
+        rekap[b.nama].tanggalMasukTerakhir = b.tanggal;
+      }
+    });
+
+    // Proses Bunga Keluar
+    bungaKeluar.forEach(b => {
+      if (rekap[b.nama]) rekap[b.nama].keluar += Number(b.jumlah);
+    });
+
+    // Proses Bunga Layu
+    bungaLayu.forEach(b => {
+      if (rekap[b.nama]) rekap[b.nama].layu += Number(b.jumlah);
+    });
+
+    return rekap;
+  }
+
+  /* ================= RENDER SEMUA DATA ================= */
+/* ================= RENDER SEMUA DATA ================= */
+  function renderDashboard() {
+    const rekap = rekapDataBunga(); // Mengambil data dasar dari bunga masuk
+    const tbody = document.getElementById("bodyTabelStok");
+    tbody.innerHTML = "";
+
+    let totalMasukGlobal = 0;
+    let totalPenjualanGlobal = 0;
+    let jenisStokMenipis = 0;
+
+    // 1. Hitung Total Penjualan dengan lebih teliti
+    bungaKeluar.forEach(b => {
+      const jumlah = Number(b.jumlah) || 0;
+      
+      // Jika di data bungaKeluar tidak ada harga, ambil dari rekap (bunga masuk)
+      let harga = Number(b.harga);
+      if (isNaN(harga) || harga === 0) {
+        harga = rekap[b.nama] ? rekap[b.nama].harga : 0;
+      }
+      
+      totalPenjualanGlobal += (jumlah * harga);
+    });
+
+    // 2. Hitung Total Masuk
+    bungaMasuk.forEach(b => {
+      totalMasukGlobal += (Number(b.jumlah) || 0);
+    });
+
+    // 3. Render Tabel
+    const dataArray = Object.values(rekap);
+    if (dataArray.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6">Belum ada data stok tersedia.</td></tr>`;
+    } else {
+      dataArray.forEach(data => {
+        const sisaStok = Math.max(0, data.masuk - data.keluar - data.layu);
+        const totalNilaiStok = sisaStok * data.harga;
+        const kesegaran = hitungKesegaran(data.tanggalMasukTerakhir);
+
+        let status = "Segar";
+        let cls = "status-ready";
+
+        if (kesegaran < 40 || sisaStok === 0) {
+          status = "Layu/Habis";
+          cls = "status-empty";
+        } else if (kesegaran < 70) {
+          status = "Menipis";
+          cls = "status-low";
+          jenisStokMenipis++; // Hitung stok menipis untuk statistik
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${data.nama}</td>
+            <td>${sisaStok} batang</td>
+            <td>Rp ${data.harga.toLocaleString("id-ID")}</td>
+            <td>Rp ${totalNilaiStok.toLocaleString("id-ID")}</td>
+            <td>${kesegaran}%</td>
+            <td><span class="status-badge ${cls}">${status}</span></td>
+          </tr>
+        `;
+      });
+    }
+
+    // 4. Update Angka Statistik di Atas
+    document.getElementById("statTotalMasuk").textContent = totalMasukGlobal + "+";
+    document.getElementById("statTotalPenjualan").textContent = "Rp " + totalPenjualanGlobal.toLocaleString("id-ID");
+    document.getElementById("statStokMenipis").textContent = jenisStokMenipis + " Jenis";
+  }
+
+  /* ================= USER DROPDOWN ================= */
+  const userIcon = document.getElementById("userIcon");
+  const dropdown = document.querySelector(".dropdown");
+
+  userIcon.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle("show");
+  });
+
+  document.addEventListener("click", () => {
+    dropdown.classList.remove("show");
+  });
+
+  /* ================= LOGOUT ================= */
+  function logout() {
+    if (confirm("Yakin ingin logout?")) {
+      window.location.href = "index.html";
+    }
+  }
+
+  // Inisialisasi saat halaman dibuka
+  document.addEventListener("DOMContentLoaded", renderDashboard);
+
+</script>
+
+</body>
+</html>

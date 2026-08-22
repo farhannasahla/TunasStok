@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Operator - TunasStock</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f9f9f9; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h2 { color: #e75480; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+        
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; color: white; transition: 0.3s; }
+        .btn-save { background: #e75480; }
+        .btn-save:hover { background: #c63d66; }
+        .btn-cancel { background: #888; display: none; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #eee; padding: 12px; text-align: left; font-size: 13px; }
+        th { background: #f8dbe3; color: #333; }
+        
+        .action-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+        .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 5px; color: white; border: none; cursor: pointer; }
+        .btn-pdf { background: #4d8aff; }
+        .btn-edit { background: #ff9800; }
+        .btn-delete { background: #f44336; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="formTitle">Input Laporan Harian Operator</h2>
+    
+    <input type="hidden" id="editId">
+
+    <div class="form-group">
+        <label>Judul Laporan / Shift</label>
+        <input type="text" id="judul" placeholder="Contoh: Laporan Shift Pagi">
+    </div>
+    <div class="form-group">
+        <label>Catatan Aktivitas</label>
+        <textarea id="catatan" rows="4" placeholder="Tulis detail aktivitas stok hari ini..."></textarea>
+    </div>
+    
+    <div class="btn-group">
+        <button id="btnSubmit" class="btn btn-save" onclick="simpanLaporan()">Simpan Laporan</button>
+        <button id="btnCancel" class="btn btn-cancel" onclick="resetForm()">Batal Edit</button>
+    </div>
+
+    <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+    <h3>Riwayat Laporan</h3>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Judul</th>
+                    <th>Aktivitas</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="listLaporan"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // FUNGSI UTAMA: SIMPAN (CREATE & UPDATE)
+    function simpanLaporan() {
+        const idEdit = document.getElementById('editId').value;
+        const judul = document.getElementById('judul').value;
+        const catatan = document.getElementById('catatan').value;
+        const tanggal = new Date().toISOString();
+
+        if (!judul || !catatan) return alert("Isi semua data!");
+
+        let dbLaporan = JSON.parse(localStorage.getItem("laporan_db")) || [];
+
+        if (idEdit) {
+            // Logika UPDATE
+            const index = dbLaporan.findIndex(x => x.id == idEdit);
+            dbLaporan[index].judul = judul;
+            dbLaporan[index].catatan = catatan;
+            alert("Laporan berhasil diperbarui!");
+        } else {
+            // Logika CREATE
+            const laporanBaru = {
+                id: Date.now(),
+                operator: "Sahla Rizqi",
+                tanggal: tanggal,
+                judul: judul,
+                catatan: catatan
+            };
+            dbLaporan.push(laporanBaru);
+            alert("Laporan berhasil tersimpan!");
+        }
+
+        localStorage.setItem("laporan_db", JSON.stringify(dbLaporan));
+        resetForm();
+        renderLaporan();
+    }
+
+    // FUNGSI: TAMPILKAN DATA (READ)
+    function renderLaporan() {
+        const list = document.getElementById('listLaporan');
+        const db = JSON.parse(localStorage.getItem("laporan_db")) || [];
+        list.innerHTML = "";
+        
+        db.slice().reverse().forEach(item => {
+            const row = `<tr>
+                <td>${new Date(item.tanggal).toLocaleDateString('id-ID')}</td>
+                <td>${item.judul}</td>
+                <td>${item.catatan}</td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-sm btn-pdf" onclick="generatePDF(${item.id})">PDF</button>
+                        <button class="btn-sm btn-edit" onclick="persiapanEdit(${item.id})">Edit</button>
+                        <button class="btn-sm btn-delete" onclick="hapusLaporan(${item.id})">Hapus</button>
+                    </div>
+                </td>
+            </tr>`;
+            list.innerHTML += row;
+        });
+    }
+
+    // FUNGSI: ISI FORM UNTUK EDIT
+    function persiapanEdit(id) {
+        const db = JSON.parse(localStorage.getItem("laporan_db")) || [];
+        const data = db.find(x => x.id === id);
+
+        document.getElementById('editId').value = data.id;
+        document.getElementById('judul').value = data.judul;
+        document.getElementById('catatan').value = data.catatan;
+
+        // Ubah UI Form
+        document.getElementById('formTitle').innerText = "Edit Laporan";
+        document.getElementById('btnSubmit').innerText = "Perbarui Laporan";
+        document.getElementById('btnCancel').style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    // FUNGSI: HAPUS (DELETE)
+    function hapusLaporan(id) {
+        if (confirm("Apakah Anda yakin ingin menghapus laporan ini?")) {
+            let db = JSON.parse(localStorage.getItem("laporan_db")) || [];
+            db = db.filter(x => x.id !== id);
+            localStorage.setItem("laporan_db", JSON.stringify(db));
+            renderLaporan();
+        }
+    }
+
+    // FUNGSI: RESET FORM
+    function resetForm() {
+        document.getElementById('editId').value = "";
+        document.getElementById('judul').value = "";
+        document.getElementById('catatan').value = "";
+        document.getElementById('formTitle').innerText = "Input Laporan Harian Operator";
+        document.getElementById('btnSubmit').innerText = "Simpan Laporan";
+        document.getElementById('btnCancel').style.display = "none";
+    }
+
+    // FUNGSI: PDF (Tetap)
+    function generatePDF(id) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const db = JSON.parse(localStorage.getItem("laporan_db")) || [];
+        const data = db.find(x => x.id === id);
+
+        doc.setFontSize(18);
+        doc.text("LAPORAN AKTIVITAS TUNASSTOCK", 14, 20);
+        doc.setFontSize(12);
+        doc.text(`Operator: ${data.operator}`, 14, 30);
+        doc.text(`Tanggal: ${new Date(data.tanggal).toLocaleString('id-ID')}`, 14, 37);
+        
+        doc.autoTable({
+            startY: 45,
+            head: [['Detail', 'Keterangan']],
+            body: [['Judul', data.judul], ['Aktivitas', data.catatan]],
+            theme: 'grid',
+            headStyles: { fillColor: [231, 84, 128] }
+        });
+
+        doc.save(`Laporan_${data.id}.pdf`);
+    }
+
+    document.addEventListener("DOMContentLoaded", renderLaporan);
+</script>
+</body>
+</html>

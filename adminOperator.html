@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Dashboard - TunasStock</title>
+    
+    <style>
+        :root {
+            --primary-pink: #d9467f;
+            --secondary-purple: #9c40a5;
+            --gradient-operator: linear-gradient(135deg, var(--primary-pink), var(--secondary-purple));
+            --bg-light: #f9f9f9;
+            --text-light: #fff;
+            --text-dark: #333;
+            --chart-blue: #55acee;
+            --chart-light-blue: #9adcfc;
+            --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-gradient: 0 8px 20px rgba(0, 0, 0, 0.2);
+            --color-aktif: #4caf50;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* --- HEADER --- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo { font-size: 26px; font-weight: 700; color: black; }
+    .logo span { color: #ff9bb0; }
+
+    nav { display: flex; gap: 25px; }
+    nav a { text-decoration: none; color: #444; font-weight: 500; transition: color 0.3s; }
+    nav a:hover { color: #e75480; }
+
+    .header-right { display: flex; align-items: center; gap: 20px; }
+    .search-box {
+      display: flex; align-items: center;
+      background: #f8dbe3; border-radius: 25px; padding: 6px 12px;
+    }
+    .search-box input { border: none; background: transparent; outline: none; font-size: 14px; }
+    .icons { display: flex; align-items: center; gap: 15px; position: relative; }
+    .icons img { width: 28px; height: 28px; cursor: pointer; transition: 0.3s; }
+
+
+        .container { padding: 20px; max-width: 900px; margin: 0 auto; }
+
+        /* --- OPERATOR LIST --- */
+        .operator-list-section {
+            background: var(--gradient-operator);
+            border-radius: 15px; padding: 25px; margin-bottom: 40px;
+            box-shadow: var(--shadow-gradient); position: relative;
+            overflow: hidden; color: var(--text-light);
+        }
+        .operator-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; position: relative; z-index: 2;
+        }
+        .tambah-btn {
+            background-color: #38b000; color: white; padding: 8px 20px;
+            border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
+
+        .operator-item {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark); border-radius: 10px; padding: 15px;
+            margin-bottom: 12px; display: flex; align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .avatar { width: 50px; height: 50px; background: #eee; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 15px; font-size: 1.5em; }
+        .details { flex-grow: 1; }
+        .details h3 { margin: 0; font-size: 1em; }
+        .details p { margin: 0; font-size: 0.8em; color: #666; }
+
+        .status { text-align: right; }
+        .badge { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 5px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background-color: var(--color-aktif); }
+        .nonaktif-btn { background: #ff3b30; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.75em; cursor: pointer; }
+        .delete-btn { background: none; border: none; color: #ff3b30; cursor: pointer; font-size: 1.1em; transition: 0.2s; }
+        .delete-btn:hover { transform: scale(1.2); }
+
+
+
+        /* CHART AREA CONTROL */
+        .chart-area { height: 250px; position: relative; transition: all 0.4s ease; opacity: 1; visibility: visible; }
+        .chart-area.hidden { height: 0; opacity: 0; visibility: hidden; margin: 0; padding: 0; overflow: hidden; }
+
+        .svg-chart { width: 100%; height: 220px; }
+        .x-axis-labels { display: flex; justify-content: space-between; margin-top: 10px; color: #777; font-size: 0.8em; }
+
+        /* POPUP */
+        .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .popup-box { background: white; padding: 30px; border-radius: 12px; width: 350px; text-align: center; }
+        .popup-box input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+        .submit-btn { background: #4caf50; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+        .close-btn { background: #999; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Tunas<span>Stock.</span></div>
+  <nav>
+    <a href="berandaAdmin.html">Monitoring</a>
+    <a href="adminOperator.html">Operator</a>
+    <a href="adminSupplier.html">Supplier</a>
+    <a href="adminLaporan.html">Laporan</a>
+  </nav>
+  <div class="header-right">
+    <div class="search-box">
+      <input type="text" placeholder="Cari data bunga...">
+    </div>
+    <div class="icons">
+      <img src="assets/notification.png" alt="Notif">
+      <div class="user-menu">
+        <img src="assets/person.png" alt="User" class="user" id="userBtn">
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+    <section class="operator-list-section">
+        <div class="operator-header">
+            <div>
+                <h2>Daftar Operator</h2>
+                <small>Kelola data operator dan akun pengguna</small>
+            </div>
+            <button class="tambah-btn">Tambah +</button>
+        </div>
+        
+        <div id="operatorContainer">
+            <div class="operator-item">
+                <div class="avatar">👤</div>
+                <div class="details">
+                    <h3>Budi Santoso</h3>
+                    <p>santoso@gmail.com</p>
+                </div>
+                <div class="status">
+                    <div class="badge">
+                        <span class="status-text">Aktif</span>
+                        <span class="dot"></span>
+                        <button class="delete-btn" onclick="hapusOperator(this)">🗑️</button>
+                    </div>
+                    <button class="nonaktif-btn" onclick="toggleStatus(this)">Nonaktifkan</button>
+                </div>
+            </div>
+
+            <div class="operator-item">
+                <div class="avatar">👤</div>
+                <div class="details">
+                    <h3>Rudi</h3>
+                    <p>rudi99@gmail.com</p>
+                </div>
+                <div class="status">
+                    <div class="badge">
+                        <span class="status-text">Aktif</span>
+                        <span class="dot"></span>
+                        <button class="delete-btn" onclick="hapusOperator(this)">🗑️</button>
+                    </div>
+                    <button class="nonaktif-btn" onclick="toggleStatus(this)">Nonaktifkan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="popupForm" class="popup-overlay">
+    <div class="popup-box">
+        <h3>Tambah Operator Baru</h3>
+        <input type="text" id="namaOperator" placeholder="Nama lengkap">
+        <input type="email" id="emailOperator" placeholder="Email">
+        <br><br>
+        <button class="submit-btn" onclick="simpanOperator()">Simpan</button>
+        <button class="close-btn" onclick="tutupPopup()">Batal</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        // 2. Popup Control
+        const tambahBtn = document.querySelector(".tambah-btn");
+        const popup = document.getElementById("popupForm");
+
+        tambahBtn.onclick = () => popup.style.display = "flex";
+    });
+
+    function tutupPopup() {
+        document.getElementById("popupForm").style.display = "none";
+    }
+
+    // 3. Simpan Operator Baru
+    function simpanOperator() {
+        const nama = document.getElementById("namaOperator").value;
+        const email = document.getElementById("emailOperator").value;
+
+        if (!nama || !email) return alert("Mohon lengkapi data!");
+
+        const container = document.getElementById("operatorContainer");
+        const div = document.createElement("div");
+        div.className = "operator-item";
+        div.innerHTML = `
+            <div class="avatar">👤</div>
+            <div class="details">
+                <h3>${nama}</h3>
+                <p>${email}</p>
+            </div>
+            <div class="status">
+                <div class="badge">
+                    <span class="status-text">Aktif</span>
+                    <span class="dot"></span>
+                    <button class="delete-btn" onclick="hapusOperator(this)">🗑️</button>
+                </div>
+                <button class="nonaktif-btn" onclick="toggleStatus(this)">Nonaktifkan</button>
+            </div>
+        `;
+        container.appendChild(div);
+        tutupPopup();
+        document.getElementById("namaOperator").value = "";
+        document.getElementById("emailOperator").value = "";
+    }
+
+    // 4. Hapus Operator
+    function hapusOperator(btn) {
+        if (confirm("Hapus akun operator ini?")) {
+            btn.closest(".operator-item").remove();
+        }
+    }
+
+    // 5. Toggle Aktif/Nonaktif
+    function toggleStatus(btn) {
+        const item = btn.closest(".status");
+        const statusText = item.querySelector(".status-text");
+        const dot = item.querySelector(".dot");
+
+        if (statusText.innerText === "Aktif") {
+            statusText.innerText = "Nonaktif";
+            dot.style.background = "#999";
+            btn.innerText = "Aktifkan";
+            btn.style.background = "#4caf50";
+        } else {
+            statusText.innerText = "Aktif";
+            dot.style.background = "#4caf50";
+            btn.innerText = "Nonaktifkan";
+            btn.style.background = "#ff3b30";
+        }
+    }
+</script>
+
+</body>
+</html>

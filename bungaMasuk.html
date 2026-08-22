@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunga Masuk - TunasStock</title>
+
+<style>
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+body {
+  background-color: #fff;
+  overflow-x: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 15px 40px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: black;
+}
+
+.logo span { color: #ff9bb0; }
+
+nav { display: flex; gap: 25px; }
+
+nav a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  transition: color .3s;
+}
+
+nav a:hover { color: #e75480; }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f8dbe3;
+  border-radius: 25px;
+  padding: 6px 12px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-box img { width: 18px; }
+
+.icons { display: flex; gap: 15px; }
+
+.icons img {
+  width: 28px;
+  cursor: pointer;
+  transition: .3s;
+}
+.icons img:hover { transform: scale(1.1); }
+
+/* BUTTON TAMBAH */
+/* WRAPPER UNTUK POSISI POJOK KANAN */
+.tambah-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: flex-end;
+  margin: 15px auto 5px auto;
+}
+
+/* BUTTON TAMBAH KECIL */
+.btn-tambah {
+  background: linear-gradient(45deg, #ff3c78, #ff8fab);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.btn-tambah:hover {
+  transform: scale(1.07);
+  box-shadow: 0px 3px 10px rgba(255, 68, 111, 0.4);
+}
+
+
+h2 {
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 25px;
+  font-size: 23px;
+  padding-left: 10px;
+}
+
+.card-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 15px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 25px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #efefef;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.card .img {
+  width: 280px;
+  height: 260px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.left-info h2 {
+  margin-top: 3px;
+  font-size: 22px;
+}
+
+.tags span {
+  background: #ffe3ec;
+  color: #d63384;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+.status {
+  background: #b7ffcd;
+  color: #058d3a;
+  padding: 6px 18px;
+  display: inline-block;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.right-info {
+  text-align: right;
+}
+
+.right-info p {
+  font-size: 14px;
+  color: #666;
+  margin: 3px 0;
+}
+
+.right-info .total {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ff3c78;
+}
+
+.footer-text {
+  background: #eee;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+
+
+
+/* DELETE BUTTON */
+.btn-delete {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: #ff5c72;
+  color:white;
+  padding:6px 10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+
+.btn-delete:hover {
+  background:#d93645;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Tunas<span>Stock.</span></div>
+  <nav>
+    <a href="berandaOperator.html">Beranda</a>
+    <a href="bungaMasuk.html"style="color:#e75480;">Bunga Masuk</a>
+    <a href="bungaKeluar.html">Bunga Keluar</a>
+    <a href="bungaLayu.html">Bunga Layu</a>
+    <a href="statusKesegaran.html">Status Kesegaran</a>
+    <a href="laporanOprator.html">Laporan</a>
+  </nav>
+
+  <div class="header-right">
+     <div class="search-box">
+      <input type="text" placeholder="Cari data bunga...">
+      <button><img src="assets/search.png"></button>
+    </div>
+
+    <div class="icons">
+      <img src="assets/notification.png">
+      <img src="assets/person.png">
+    </div>
+  </div>
+</header>
+
+<h2>Bunga Masuk</h2>
+<div class="tambah-wrapper">
+  <button class="btn-tambah" onclick="window.location.href='tambahTransaksi.html'">+ Tambah Transaksi</button>
+</div>
+
+<div class="card-container">
+  <div id="listContainer"></div>
+</div>
+
+<script>
+// ================= PARSE TANGGAL =================
+// ================= PARSE TANGGAL =================
+function parseDate(str) {
+  const months = {"Jan":0,"Feb":1,"Mar":2,"Apr":3,"Mei":4,"Jun":5,"Jul":6,"Agu":7,"Sep":8,"Okt":9,"Nov":10,"Des":11};
+  const parts = str.split(" ");
+  return new Date(parts[2], months[parts[1]], parts[0]);
+}
+
+// ================= PROSES LAYU + UPDATE STOK =================
+function prosesLayu() {
+  let transaksi = JSON.parse(localStorage.getItem("transaksi")) || [];
+  let layu = JSON.parse(localStorage.getItem("layu")) || [];
+  let stokBunga = JSON.parse(localStorage.getItem("stokBunga")) || [];
+
+  const now = new Date();
+  let masihSegar = [];
+
+  transaksi.forEach(item => {
+    // Hitung umur bunga sejak tanggal masuk
+    const hari = Math.floor((now - parseDate(item.tanggal)) / (1000*3600*24));
+
+    if (hari >= 30) {
+      layu.push(item);
+
+      // update stok layu secara global
+      let stok = stokBunga.find(b => b.nama === item.nama);
+      if (stok) {
+        stok.layu += item.jumlah;
+        stok.sisa = Math.max(0, stok.masuk - stok.keluar - stok.layu);
+      }
+    } else {
+      masihSegar.push(item);
+    }
+  });
+
+  localStorage.setItem("transaksi", JSON.stringify(masihSegar));
+  localStorage.setItem("layu", JSON.stringify(layu));
+  localStorage.setItem("stokBunga", JSON.stringify(stokBunga));
+}
+
+// ================= RENDER DATA =================
+function loadData() {
+  // Jalankan pengecekan bunga layu sebelum tampilkan data
+  prosesLayu();
+
+  const data = JSON.parse(localStorage.getItem("transaksi")) || [];
+  const container = document.getElementById("listContainer");
+
+  if (data.length === 0) {
+    container.innerHTML = `<p style="text-align:center;color:#888;margin-top:20px">Belum ada data transaksi bunga masuk.</p>`;
+    return;
+  }
+
+  container.innerHTML = data.map((item, i) => `
+    <div class="card">
+      <button class="btn-delete" onclick="hapusData(${i})">Hapus</button>
+
+      <img src="${item.gambar}" class="img">
+
+      <div class="content">
+        <div class="left-info">
+          <h2>${item.nama}</h2>
+          <div class="tags">
+            <span>${item.kategori || 'Fresh Flower'}</span>
+            <span>Imported</span>
+          </div>
+
+          <h4 style="margin-top:15px;">Kondisi Bunga</h4>
+          <div class="status">${item.kondisi}</div>
+
+          <div class="footer-text">${item.catatan || "Kualitas terjaga, stok siap untuk pesanan."}</div>
+        </div>
+
+        <div class="right-info">
+          <h3>Detail Stok</h3>
+          <p>ID Batch: <b>${item.id || 'BTH-'+(i+1)}</b></p>
+          <p>Stok Saat Ini: <b style="color:#e75480">${item.jumlah} batang</b></p>
+          <p>Masuk: ${item.tanggal}</p>
+          <p>Supplier: <b>${item.supplier || "Umum"}</b></p>
+          <p>Harga Beli: Rp ${Number(item.harga).toLocaleString()}</p>
+          <p class="total">Nilai Stok: Rp ${(item.harga * item.jumlah).toLocaleString()}</p>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ================= HAPUS DATA + UPDATE STOK =================
+function hapusData(index) {
+  if (!confirm("Apakah Anda yakin ingin menghapus data transaksi ini? Stok global juga akan berkurang.")) return;
+
+  let transaksi = JSON.parse(localStorage.getItem("transaksi")) || [];
+  let stokBunga = JSON.parse(localStorage.getItem("stokBunga")) || [];
+
+  const item = transaksi[index];
+  
+  // Kurangi stok global
+  let stok = stokBunga.find(b => b.nama === item.nama);
+  if (stok) {
+    stok.masuk -= item.jumlah;
+    stok.sisa = Math.max(0, stok.masuk - stok.keluar - stok.layu);
+  }
+
+  // Hapus dari daftar transaksi
+  transaksi.splice(index, 1);
+
+  localStorage.setItem("transaksi", JSON.stringify(transaksi));
+  localStorage.setItem("stokBunga", JSON.stringify(stokBunga));
+  loadData();
+}
+
+document.addEventListener("DOMContentLoaded", loadData);
+</script>
+
+
+</body>
+</html>

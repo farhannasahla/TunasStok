@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunga Keluar - TunasStock</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+        body { background: #f9f9f9; overflow-x: hidden; }
+
+        /* HEADER */
+      header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 15px 40px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: black;
+}
+
+.logo span { color: #ff9bb0; }
+
+nav { display: flex; gap: 25px; }
+
+nav a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  transition: color .3s;
+}
+
+nav a:hover { color: #e75480; }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f8dbe3;
+  border-radius: 25px;
+  padding: 6px 12px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-box img { width: 18px; }
+
+.icons { display: flex; gap: 15px; }
+
+.icons img {
+  width: 28px;
+  cursor: pointer;
+  transition: .3s;
+}
+.icons img:hover { transform: scale(1.1); }
+
+        /* FORM INPUT SECTION */
+        .input-section {
+            width: 100%; max-width: 1200px; margin: 30px auto;
+            background: #fff; padding: 25px; border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .form-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-size: 13px; font-weight: 600; color: #555; }
+        select, input {
+            padding: 12px; border-radius: 10px; border: 1px solid #ddd; outline: none;
+        }
+        .btn-submit {
+            background: #e75480; color: white; border: none; padding: 12px;
+            border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.3s;
+            margin-top: 25px; width: 100%;
+        }
+        .btn-submit:hover { background: #c5436a; }
+
+        /* CARD LIST */
+        h2 { width: 100%; max-width: 1200px; margin: 25px auto 10px; font-size: 23px; }
+        .card-container { width: 100%; max-width: 1200px; margin: auto; padding-bottom: 50px; }
+        .card {
+            display: flex; background: #fff; border-radius: 18px;
+            padding: 18px; gap: 18px; margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        }
+        .card img { width: 120px; height: 120px; object-fit: cover; border-radius: 15px; }
+        .card-content { display: flex; justify-content: space-between; width: 100%; }
+
+        .tag { font-size: 11px; padding: 4px 10px; border-radius: 8px; background: #f8dbe3; color: #e75480; font-weight: 600; }
+        .statusBtn { padding: 6px 15px; border-radius: 8px; margin-top: 10px; font-size: 13px; font-weight: 600; color: #fff; display: inline-block; }
+        .green { background: #49c767; }
+        .blue { background: #4d8aff; }
+    </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Tunas<span>Stock.</span></div>
+  <nav>
+    <a href="berandaOperator.html">Beranda</a>
+    <a href="bungaMasuk.html"style="color:#e75480;">Bunga Masuk</a>
+    <a href="bungaKeluar.html">Bunga Keluar</a>
+    <a href="bungaLayu.html">Bunga Layu</a>
+    <a href="statusKesegaran.html">Status Kesegaran</a>
+    <a href="laporanOprator.html">Laporan</a>
+  </nav>
+
+  <div class="header-right">
+     <div class="search-box">
+      <input type="text" placeholder="Cari data bunga...">
+      <button><img src="assets/search.png"></button>
+    </div>
+
+    <div class="icons">
+      <img src="assets/notification.png">
+      <img src="assets/person.png">
+    </div>
+  </div>
+</header>
+
+<div class="input-section">
+    <h3>Input Pesanan / Bunga Keluar</h3>
+    <div class="form-grid">
+        <div class="form-group">
+            <label>Pilih Bunga (Dari Stok Masuk)</label>
+            <select id="pilihBunga" onchange="cekStok()">
+                <option value="">-- Pilih Bunga --</option>
+            </select>
+            <small id="infoStok" style="color: #e75480; font-weight: bold;"></small>
+        </div>
+        <div class="form-group">
+            <label>Pilih Supplier (Tujuan)</label>
+            <select id="pilihSupplier">
+                <option value="">-- Pilih Supplier --</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Jumlah (Batang)</label>
+            <input type="number" id="jumlahKeluar" placeholder="0">
+        </div>
+        <div class="form-group">
+            <label>Metode</label>
+            <select id="metode">
+                <option value="Kurir">Kurir</option>
+                <option value="Offline">Offline</option>
+            </select>
+        </div>
+    </div>
+    <button class="btn-submit" onclick="prosesBungaKeluar()">Simpan & Kurangi Stok</button>
+</div>
+
+<h2>Riwayat Bunga Keluar</h2>
+<div class="card-container" id="container"></div>
+
+<script>
+    // Load Data
+    let bungaMasuk = JSON.parse(localStorage.getItem("transaksi")) || [];
+    let bungaKeluar = JSON.parse(localStorage.getItem("keluar")) || [];
+    let suppliers = JSON.parse(localStorage.getItem("suppliers")) || [];
+
+    // 1. ISI DROPDOWN SAAT HALAMAN DIBUKA
+    function initDropdowns() {
+        const bungaSelect = document.getElementById("pilihBunga");
+        const supplierSelect = document.getElementById("pilihSupplier");
+
+        // Isi dropdown bunga dari data bunga masuk
+        bungaMasuk.forEach((item, index) => {
+            let opt = document.createElement("option");
+            opt.value = index;
+            opt.text = item.nama;
+            bungaSelect.appendChild(opt);
+        });
+
+        // Isi dropdown supplier dari data admin supplier
+        suppliers.forEach(sup => {
+            let opt = document.createElement("option");
+            opt.value = sup.nama;
+            opt.text = sup.nama;
+            supplierSelect.appendChild(opt);
+        });
+    }
+
+    // 2. CEK STOK SAAT PILIH BUNGA
+    function cekStok() {
+        const idx = document.getElementById("pilihBunga").value;
+        const info = document.getElementById("infoStok");
+        if(idx !== "") {
+            info.textContent = `Tersedia: ${bungaMasuk[idx].jumlah} batang`;
+        } else {
+            info.textContent = "";
+        }
+    }
+
+    // 3. PROSES SIMPAN & POTONG STOK
+    function prosesBungaKeluar() {
+        const idx = document.getElementById("pilihBunga").value;
+        const supplierNama = document.getElementById("pilihSupplier").value;
+        const qty = parseInt(document.getElementById("jumlahKeluar").value);
+        const metode = document.getElementById("metode").value;
+
+        if(idx === "" || supplierNama === "" || isNaN(qty) || qty <= 0) {
+            alert("Mohon lengkapi data dengan benar!");
+            return;
+        }
+
+        const bungaTerpilih = bungaMasuk[idx];
+
+        // Validasi Stok
+        if(qty > bungaTerpilih.jumlah) {
+            alert("Stok tidak mencukupi!");
+            return;
+        }
+
+        // POTONG STOK DI BUNGA MASUK
+        bungaMasuk[idx].jumlah -= qty;
+        localStorage.setItem("transaksi", JSON.stringify(bungaMasuk));
+
+        // SIMPAN KE DATA KELUAR
+        const dataBaru = {
+            nama: bungaTerpilih.nama,
+            supplier: supplierNama,
+            gambar: bungaTerpilih.gambar,
+            jumlah: qty,
+            tanggal: new Date().toLocaleString("id-ID"),
+            invoice: "INV-" + Date.now(),
+            metode: metode,
+            status: "Selesai",
+            pengiriman: metode === "Kurir" ? "Kurir Internal" : "Ambil Sendiri",
+            lokasi: "Gudang Utama"
+        };
+
+        bungaKeluar.push(dataBaru);
+        localStorage.setItem("keluar", JSON.stringify(bungaKeluar));
+
+        alert("Berhasil! Stok bunga masuk telah berkurang dan pesanan dicatat.");
+        location.reload();
+    }
+
+    // 4. RENDER RIWAYAT
+    function renderRiwayat() {
+        const container = document.getElementById("container");
+        container.innerHTML = "";
+
+        if (bungaKeluar.length === 0) {
+            container.innerHTML = `<p style="text-align:center;color:#888;margin-top:30px">Belum ada riwayat keluar.</p>`;
+            return;
+        }
+
+        bungaKeluar.slice().reverse().forEach(item => {
+            container.innerHTML += `
+            <div class="card">
+                <img src="${item.gambar}">
+                <div class="card-content">
+                    <div>
+                        <h4>${item.nama}</h4>
+                        <span class="tag">Tujuan: ${item.supplier}</span>
+                        <div style="margin-top:10px; font-size:12px; color:#666;">
+                            Metode: ${item.metode}<br>📍 ${item.lokasi}
+                        </div>
+                    </div>
+                    <div style="text-align:right">
+                        <p><b>${item.invoice}</b></p>
+                        <p style="color:#e75480; font-weight:bold;">Qty: ${item.jumlah} batang</p>
+                        <p style="font-size:11px;">${item.tanggal}</p>
+                        <span class="statusBtn green">${item.status}</span>
+                    </div>
+                </div>
+            </div>`;
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        initDropdowns();
+        renderRiwayat();
+    });
+</script>
+</body>
+</html>
